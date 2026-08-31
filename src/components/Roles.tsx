@@ -34,7 +34,7 @@ const ROLES: Role[] = [
         Trying to get back into it but I once wrote a{" "}
         <a href="/articles/2023-year-in-review">2023 year in review</a> and used to be more
         active on{" "}
-        <a href="https://x.com/chrcit" target="_blank" rel="noopener">
+        <a href="https://x.com/chrcit" target="_blank" rel="noopener noreferrer">
           Twitter
         </a>
         .
@@ -46,10 +46,12 @@ const ROLES: Role[] = [
 function Summary({
   role,
   isOpen,
+  disabled = false,
   onToggle,
 }: {
   role: Role;
   isOpen: boolean;
+  disabled?: boolean;
   onToggle: (id: string) => void;
 }) {
   return (
@@ -57,6 +59,8 @@ function Summary({
       type="button"
       className="role-summary"
       aria-expanded={isOpen}
+      aria-controls={`role-panel-${role.id}`}
+      disabled={disabled}
       onClick={() => onToggle(role.id)}
     >
       <span className="r-brand">
@@ -140,9 +144,10 @@ export default function Roles() {
           data-role={role.id}
           className="role"
           aria-hidden={open ? true : undefined}
+          inert={open ? true : undefined}
           style={open === role.id ? { visibility: "hidden" } : undefined}
         >
-          <Summary role={role} isOpen={false} onToggle={toggle} />
+          <Summary role={role} isOpen={false} disabled={Boolean(open)} onToggle={toggle} />
         </div>
       ))}
 
@@ -157,6 +162,7 @@ export default function Roles() {
           <motion.div
             key={`panel-${active.id}`}
             className="role-panel"
+            id={`role-panel-${active.id}`}
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={reduce ? undefined : { opacity: 0 }}
@@ -169,7 +175,7 @@ export default function Roles() {
                   <a
                     key={link.href}
                     href={link.href}
-                    {...(link.external ? { target: "_blank", rel: "noopener" } : {})}
+                    {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   >
                     {link.label}
                   </a>
