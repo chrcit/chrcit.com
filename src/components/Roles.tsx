@@ -14,7 +14,7 @@ const ROLES: Role[] = [
   {
     id: "arthouse",
     title: "Director, Strategist & Product Engineer at Arthouse",
-    favicon: "/images/favicons/arthouse.png",
+    favicon: "/images/favicons/arthouse.svg",
     body: "Arthouse is a creative engineering studio. We create great (digital) experiences and work across software, design, strategy and creative production.",
     links: [{ href: "https://madebyarthouse.com", label: "madebyarthouse.com →", external: true }],
   },
